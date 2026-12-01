@@ -1,13 +1,13 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import CameraCapture from './camera-access';
+import { useRouter } from 'next/navigation';
 import { handleGalleryUpload } from './gallery-access';
 
 
-
 export default function AllowPopup({ mediaType }: { mediaType: 'camera' | 'gallery'}) {
-
+    
+    const router = useRouter();
     const galleryInputRef = useRef<HTMLInputElement | null>(null);
     const [cameraChoice, setCameraChoice] = useState<
         'allowed' | 'denied' | null
@@ -17,17 +17,12 @@ export default function AllowPopup({ mediaType }: { mediaType: 'camera' | 'galle
     function handleAllow() {
         if (mediaType === 'gallery') {
             galleryInputRef.current?.click();
-            return;
+            router.push('/analysis-011-014');
         }
         if (mediaType === 'camera') {
             setCameraChoice('allowed')
+            router.push('/camera-007-0019');
         } 
-    }
-
-    if ( mediaType === 'camera' && cameraChoice === 'allowed' ) {
-        return (
-            <CameraCapture />
-        )
     }
 
     return (

@@ -60,31 +60,47 @@ export default function CameraCapture() {
             });
             if (!response.ok) throw new Error('Upload failed');
             const result = await response.json();
-            setStatus(`Success: ${result.message}`);
+            console.log(`Success: ${result.message}`)
+            setStatus('Great shot!');
         } 
         catch (error) {setStatus('Failed to send image to API.');} 
         finally {setIsUploading(false);}
     };
 
     return (
-        <div className="flex flex-col items-center gap-4 p-4">
+        <div className="fixed inset-0 z-10 h-dvh w-screen overflow-hidden bg-black">
             <video 
                 ref={videoRef}
                 autoPlay
                 playsInline
-                className="w-full rounded-lg bg-black"
+                className="absolute inset-0 w-full h-full object-cover"
             />
-            <button
-                onClick={captureAndUpload}
-                disabled={isUploading}
-                className="rounded bg-blue-500 px-4 text-white hover:bg-blue-700"
-            >
-                {isUploading ? 'Sending...' : 'Capture and Send'}
-            </button>
+            <div>
+                <button
+                    onClick={captureAndUpload}
+                    disabled={isUploading}
+                    className="group absolute top-[50%] right-8 text-white uppercase"
+                >
+                    {isUploading 
+                        ? '' 
+                        : (
+                            <div className="flex items-center gap-4">
+                                <span>Take picture</span>
+                                <img 
+                                    src="/assets/take-picture-camera.png"
+                                    alt=""
+                                    aria-hidden="true"
+                                    className="mx-auto h-auto w-15.5 transition-transform duration-200 ease-out group-hover:scale-90 group-active:scale-75"
+                                />
+                            </div>
+                        )
+                    }
+                </button>
 
-            { status && <p className="text-sm font-medium">{status}</p>}
+                { status && <p className="absolute top-[25%] left-1/2 -translate-x-1/2 z-10 text-white text-sm uppercase">{status}</p>}
 
-            <canvas ref={canvasRef} className="hidden" />
+                <canvas ref={canvasRef} className="hidden" />
+            </div>
         </div>
     )
 }
