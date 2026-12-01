@@ -2,6 +2,7 @@ import Rombuses from '../components/rombuses';
 import Header1 from '../components/header-1';
 import BackButton from '../components/backButton';
 import Link from 'next/link';
+import AllowPopup from '../components/camera-gallery-allow-popup';
 
 export default function analysisPage() {
     return (
@@ -26,6 +27,7 @@ export default function analysisPage() {
                             />
                         </div>
                     </div>
+                    <AllowPopup mediaType="camera" />
                     <div className="relative w-1/2">
                         <Rombuses height={"482px"} />
                         <div className="relative mx-auto w-40.5">
@@ -40,6 +42,7 @@ export default function analysisPage() {
                             />
                         </div>
                         <p className="uppercase text-sm text-right flex justify-start">Allow A.I. <br /> to access gallery</p>
+                        <AllowPopup mediaType="gallery" />
                     </div>
                 </div>
             </div>
