@@ -17,7 +17,6 @@ export default function AllowPopup({ mediaType }: { mediaType: 'camera' | 'galle
     function handleAllow() {
         if (mediaType === 'gallery') {
             galleryInputRef.current?.click();
-            router.push('/analysis-011-014');
         }
         if (mediaType === 'camera') {
             setCameraChoice('allowed')
@@ -41,7 +40,12 @@ export default function AllowPopup({ mediaType }: { mediaType: 'camera' | 'galle
                     ref={galleryInputRef}
                     type="file"
                     accept='image/*'
-                    onChange={(event) => handleGalleryUpload(event, setStatus)}
+                    onChange={async (event) => {
+                        const uploaded = await handleGalleryUpload(event, setStatus);
+                        if (uploaded) {
+                            router.push('/analysis-011-014');
+                        }
+                    }}
                 />
                 {status && <p>{status}</p>}
             </span>

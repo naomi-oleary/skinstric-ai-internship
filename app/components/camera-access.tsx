@@ -60,7 +60,7 @@ export default function CameraCapture() {
             });
             if (!response.ok) throw new Error('Upload failed');
             const result = await response.json();
-            console.log(`Success: ${result.message}`)
+            console.log(`External API message: ${result.message}`)
             setStatus('Great shot!');
         } 
         catch (error) {setStatus('Failed to send image to API.');} 

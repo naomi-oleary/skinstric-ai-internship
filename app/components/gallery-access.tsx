@@ -6,15 +6,13 @@ type SetStatus = Dispatch<SetStateAction<string | null>>;
 export async function handleGalleryUpload(
     event: ChangeEvent<HTMLInputElement>, 
     setStatus: SetStatus
-): Promise<void> {
+): Promise<boolean> {
     const input = event.currentTarget;
     const file = event.target.files?.[0];
 
-    if (!file) return;
+    if (!file) return false;
 
     try {
-        setStatus('Upload successful');
-
         const dataUrl = await new Promise<string>((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = () => {
@@ -35,12 +33,18 @@ export async function handleGalleryUpload(
             body: JSON.stringify({ image }),
         });
 
-        if (!response.ok) throw new Error('Upload failed');
-
         const result = await response.json();
-        setStatus(result.message);
+
+        if (!response.ok) {
+            throw new Error(result.error || result.message || 'Upload failed');
+        }
+
+        console.log('External API success:', result.message);
+        setStatus(result.message || 'Upload successful');
+        return true;
     } catch {
         setStatus('Failed to upload image.');
+        return false;
     } finally {
         input.value = '';
     }
