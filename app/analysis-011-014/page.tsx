@@ -2,6 +2,7 @@ import Header2 from '../components/header-2';
 import Link from 'next/link';
 import BackButton from '../components/backButton';
 import ForwardButton from '../components/forwardButton';
+import Rombuses from '../components/rombuses';
 
 
 export default function AnalysisPage() {
@@ -11,6 +12,23 @@ export default function AnalysisPage() {
            <h2 className="uppercase font-bold mt-10 py-4">A. I. Analysis</h2>
            <h2 className="uppercase">A. I. has estimated the following.</h2>
            <h2 className="uppercase">Fix estimated information if needed.</h2>
+           <Rombuses height={"762px"} />
+            <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-[400px] aspect-square z-10 rotate-45">
+                <div className="grid grid-rows-2 grid-cols-2 w-full h-full cursor-grab font-bold text-center">
+                    <div className="bg-[#F3F3F4] flex items-center justify-center m-1 hover:bg-[#E1E1E2] transition-all duration-200 ease-in-out">
+                        <p className="-rotate-45 uppercase">Demographics</p>
+                    </div>
+                    <div className="bg-[#F3F3F4] flex items-center justify-center m-1 hover:bg-[#E1E1E2] transition-all duration-200 ease-in-out">
+                        <p className="-rotate-45 uppercase">Cosmetic <br />Concerns</p>
+                    </div>
+                    <div className="bg-[#F3F3F4] flex items-center justify-center m-1 hover:bg-[#E1E1E2] transition-all duration-200 ease-in-out">
+                        <p className="-rotate-45 uppercase">Skintype <br />Details</p>
+                    </div>
+                    <div className="bg-[#F3F3F4] flex items-center justify-center m-1 hover:bg-[#E1E1E2] transition-all duration-200 ease-in-out">
+                        <p className="-rotate-45 uppercase">Weather</p>
+                    </div>
+                </div>
+            </div>
            <div className="absolute bottom-0 left-0 px-12">
                 <div className="flex w-screen justify-between">
                     <Link href="/landing-000-004">
