@@ -1,8 +1,10 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function CameraCapture() {
+    const router = useRouter();
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const [isUploading, setIsUploading] = useState(false);
@@ -60,12 +62,21 @@ export default function CameraCapture() {
             });
             if (!response.ok) throw new Error('Upload failed');
             const result = await response.json();
-            console.log(`External API message: ${result.message}`)
+            if (result.data == null) {
+                throw new Error('API response is missing demographics data');
+            }
+            sessionStorage.setItem('demographicsData', JSON.stringify(result.data));
             setStatus('Great shot!');
+            router.push('/analysis-011-014');
         } 
-        catch (error) {setStatus('Failed to send image to API.');} 
+        catch (error) {
+            console.error('Camera upload failed:', error);
+            setStatus('Failed to send image to API.');
+        }
         finally {setIsUploading(false);}
     };
+
+    
 
     return (
         <div className="fixed inset-0 z-10 h-dvh w-screen overflow-hidden bg-black">
