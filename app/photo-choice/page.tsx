@@ -20,17 +20,17 @@ export default function analysisPage() {
             <h2 className="py-6 sm:py-10 font-bold">TO START ANALYSIS</h2>
             <div className="h-full w-full flex flex-col justify-center">
                 <div className="flex flex-col sm:flex-row items-center justify-between">
-                    <div className="relative w-full md:w-1/2">
+                    <div className="relative w-full md:w-1/2 sm:-translate-y-18">
                         <button
                             type="button"
                             onClick={() => popupClickHandler('camera')}
                             className="relative w-full text-center"
                         >
-                            <span className="fixed inset-0 z-0 flex justify-center pointer-events-none sm:static">
-                                <Rombuses height="min(500px, 50vw)" />
-                            </span>
                             <p className="uppercase text-sm flex py-4 justify-center sm:justify-end sm:text-left">Allow A.I. <br className="hidden sm:block" /> to scan your face</p>
                             <div className="relative mx-auto w-20 sm:w-25 md:w-30 lg:w-40.5">
+                                <span className="fixed inset-0 z-0 flex justify-center pointer-events-none sm:static">
+                                    <Rombuses height="min(450px, 50vw)" />
+                                </span>
                                 <img
                                     src="/assets/camera-icon.svg"
                                     alt="camera icon"
@@ -55,10 +55,10 @@ export default function analysisPage() {
                             onClick={() => popupClickHandler('gallery')}
                             className="relative w-full text-center"
                         >
-                            <span className="hidden sm:block">
-                                <Rombuses height="min(482px, 50vw)" />
-                            </span>
                             <div className="relative mx-auto w-20 sm:w-25 md:w-30 lg:w-40.5">
+                                <span className="hidden sm:block">
+                                    <Rombuses height="min(450px, 50vw)" />
+                                </span>
                                 <img
                                     src="/assets/title-arrow.png"
                                     alt=""
@@ -67,7 +67,7 @@ export default function analysisPage() {
                                 <img
                                     src="/assets/gallery-icon.svg"
                                     alt="gallery icon"
-                                    className="w-full h-auto"
+                                    className="relative z-10 w-full h-auto"
                                 />
                             </div>
                             <p className="uppercase text-sm text-right flex justify-center sm:justify-start py-4">Allow A.I. <br className="hidden sm:block" /> to access gallery</p>

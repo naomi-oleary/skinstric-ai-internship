@@ -107,6 +107,23 @@ export default function CameraCapture() {
                         )
                     }
                 </button>
+                <div className="uppercase text-center mx-auto w-full absolute bottom-2 text-xs sm:text-base text-white">
+                    <p className="py-10">To get better results make sure to have</p>
+                    <div className="flex gap-16 justify-center">
+                        <span className="flex gap-2 items-center">
+                            <img src="/assets/empty-diamond.svg" className="w-4 h-4" />
+                            <p>Neutral expression</p>
+                        </span>
+                        <span className="flex gap-2 items-center">
+                            <img src="/assets/empty-diamond.svg" className="w-4 h-4" />
+                            <p>Frontal Pose</p>
+                        </span>
+                        <span className="flex gap-2 items-center">
+                            <img src="/assets/empty-diamond.svg" className="w-4 h-4" />
+                            <p>Adequate Lighting</p>
+                        </span>
+                    </div>
+                </div>
 
                 { status && <p className="absolute top-[25%] left-1/2 -translate-x-1/2 z-10 text-white text-sm uppercase">{status}</p>}
 
