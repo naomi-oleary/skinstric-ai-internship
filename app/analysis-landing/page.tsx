@@ -35,7 +35,7 @@ export default function AnalysisPage() {
            <div className="absolute bottom-0 left-0 px-12">
                 <div className="flex w-screen justify-between">
                     <Link href="/landing-000-004">
-                        <div className="flex items-center gap-5">
+                        <div className="flex flex-col md:flex-row items-center gap-5">
                             <BackButton />
                             <p>BACK</p>
                         </div>

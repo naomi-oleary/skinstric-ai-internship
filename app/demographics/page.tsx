@@ -25,26 +25,22 @@ export default function AnalysisPage() {
     const demographicCategories = demographics
         ? Object.entries(demographics)
         : [];
-
     const activeCategory = selectedCategory ?? demographicCategories[0]?.[0] ?? null;
+
     const categoryScores = activeCategory && demographics
         ? demographics[activeCategory as keyof ApiResponseData['data']]
         : {};
-
     const highestScore = Object.entries(categoryScores).sort(
         ([, scoreA], [, scoreB]) => scoreB - scoreA
     )[0];
     const scoresDescending = Object.entries(categoryScores).sort(
         ([, scoreA], [, scoreB]) => scoreB - scoreA
     );
+
     const activeAnswer = selectedAnswer ?? scoresDescending[0]?.[0] ?? null;
     const confirmedScore = scoresDescending.find(([name]) => name === confirmedAnswers[activeCategory ?? '']);
     const displayedScore = confirmedScore ?? highestScore;
-
-    if (loading) {
-        return <div>Loading demographics...</div>;
-    }
-
+    
     const handleMenuClick = (category: string) => {
         setSelectedCategory(category);
         setSelectedAnswer(confirmedAnswers[category] ?? null);
@@ -59,6 +55,13 @@ export default function AnalysisPage() {
                 [activeCategory]: selectedAnswer,
             }));
         }
+    }
+    const handleAnswerReset = () => {
+        setConfirmedAnswers({});
+    }
+
+    if (loading) {
+        return <div>Loading demographics...</div>;
     }
 
     return (
@@ -85,7 +88,7 @@ export default function AnalysisPage() {
                                     type="button"
                                     aria-pressed={activeCategory === category}
                                     onClick={() => handleMenuClick(category)}
-                                    className={`flex flex-col justify-between p-4 w-full h-26 border-t text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
+                                    className={`flex flex-col justify-between p-4 w-full h-26 border-t text-left cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
                                         activeCategory === category
                                             ? 'bg-black text-white'
                                             : 'bg-[#F3F3F4] hover:bg-[#E1E1E2]'
@@ -107,13 +110,13 @@ export default function AnalysisPage() {
                     </div>
                     <div className="flex flex-col w-100 h-136 overflow-y-auto bg-[#F3F3F4] border-t">
                         <div className="flex h-12 w-full justify-between p-2 items-center">
-                            <span className="capitalize">{activeCategory}</span>
+                            <span className="uppercase">{activeCategory}</span>
                             <span>A.I. CONFIDENCE</span>
                         </div>
                         {scoresDescending.map(([name, score]) => (
                             <button 
                                 key={name} 
-                                className={`flex h-12 w-full justify-between items-center p-2 ${
+                                className={`flex h-12 w-full justify-between items-center p-2 cursor-pointer ${
                                     activeAnswer === name
                                         ? 'bg-black text-white'
                                         : 'bg-[#F3F3F4] hover:bg-[#E1E1E2]'
@@ -121,7 +124,19 @@ export default function AnalysisPage() {
                                 onClick={() => handleAnswerClick(name)}
                             >
                                 <span className="flex items-center gap-2">
-                                    <img src="/assets/empty-diamond.svg" alt="" className="w-3 h-3 brightness-0" />
+                                    <img 
+                                        src={
+                                            activeAnswer === name
+                                            ? '/assets/radio-button.png'
+                                            : '/assets/empty-diamond.svg'
+                                        }
+                                        alt="" 
+                                        className={`w-3 h-3 ${
+                                            activeAnswer === name
+                                            ? ''
+                                            : 'brightness-0'
+                                        }`}
+                                    />
                                     <span className="capitalize">{name}</span>
                                 </span>
                                 <span>{Math.round(score * 100)}%</span>
@@ -140,7 +155,12 @@ export default function AnalysisPage() {
                     </Link>
                     <p className="text-[#A0A4AB]">If A.I. estimate is wrong, select the correct one.</p>
                     <div className="flex items-center gap-5">
-                        <button className="border border-black px-4 py-2 active:scale-95 hover:border-0 hover:bg-black hover:text-white">RESET</button>
+                        <button 
+                            className="border border-black px-4 py-2 active:scale-95 hover:border-0 hover:bg-black hover:text-white"
+                            onClick={handleAnswerReset}
+                        >
+                            RESET
+                        </button>
                         <button 
                             className="px-4 py-2 text-white bg-black active:scale-95 hover:text-black hover:bg-white hover:border hover:border-black"
                             onClick={handleAnswerConfirm}

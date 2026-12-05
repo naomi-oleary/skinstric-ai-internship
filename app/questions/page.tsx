@@ -56,19 +56,19 @@ export default function Questions() {
     };
 
     return (
-        <div className="min-h-screen w-full relative px-12">
+        <div className="min-h-screen w-full relative px-8 sm:px-12">
             <Header1 />
-            <div className="flex min-h-screen items-center relative">
-                <h3 className="absolute left-0 top-8 uppercase font-bold text-md">To start analysis</h3>
-                <Rombuses height={"640px"} />
+            <div className="flex min-h-screen w-full items-center justify-center relative">
+                <h3 className="absolute left-0 top-12 uppercase font-bold text-md">To start analysis</h3>
+                <Rombuses height="min(640px, 70vw)" />
                 <form 
-                    className="flex flex-col w-max mx-auto text-center z-10"
+                    className="flex w-full max-w-105 flex-col mx-auto text-center z-10"
                     onSubmit={handleSubmit}
                 >
                     <label className="opacity-50">CLICK TO TYPE</label>
                     <input 
                         type="text"
-                        className="max-w-105 text-5xl font-light tracking-tighter text-center border-b text-black focus"
+                        className="w-full min-w-0 px-1 text-2xl sm:text-5xl font-light tracking-tighter text-center border-b text-black focus"
                         placeholder={step === 'name' ? "Introduce yourself" : "Where are you from?"}
                         value={step === 'name' ? name : location}
                         required
@@ -84,15 +84,15 @@ export default function Questions() {
                     {validationError && <p role="alert" className="mt-3 text-sm text-red-600">{validationError}</p>}
                 </form>
             </div>
-            <div className="absolute bottom-0 left-0 px-12">
-                <div className="flex w-screen justify-between">
+            <div className="absolute bottom-6 sm:bottom-0 left-0 px-6 sm:px-12 w-full">
+                <div className="flex w-full justify-between">
                     <Link href="/landing-000-004">
                         <div className="flex items-center gap-5">
                             <BackButton />
                             <p>BACK</p>
                         </div>
                     </Link>
-                    <Link href="/analysis-005-006">
+                    <Link href="/photo-choice">
                         <div className={`flex items-center gap-5 ${
                             submitted ? 'visible' : 'invisible'
                         }`}>

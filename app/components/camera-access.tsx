@@ -67,7 +67,7 @@ export default function CameraCapture() {
             }
             sessionStorage.setItem('demographicsData', JSON.stringify(result.data));
             setStatus('Great shot!');
-            router.push('/analysis-011-014');
+            router.push('/analysis-landing');
         } 
         catch (error) {
             console.error('Camera upload failed:', error);

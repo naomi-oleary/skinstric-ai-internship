@@ -25,7 +25,7 @@ export default function AllowPopup({ mediaType }: { mediaType: 'camera' | 'galle
     }
 
     return (
-        <div className="w-88 h-34 bg-black text-white text-sm uppercase flex flex-col">
+        <div className="text-xs w-60 md:w-88 h-21 sm:h-30 md:h-34 bg-black text-white sm:text-sm uppercase flex flex-col">
             <p className="h-2/3 p-4">
                 {(cameraChoice === 'denied') 
                     ? "To continue, please use the gallery option" 
@@ -43,7 +43,7 @@ export default function AllowPopup({ mediaType }: { mediaType: 'camera' | 'galle
                     onChange={async (event) => {
                         const uploaded = await handleGalleryUpload(event, setStatus);
                         if (uploaded) {
-                            router.push('/analysis-011-014');
+                            router.push('/analysis-landing');
                         }
                     }}
                 />
