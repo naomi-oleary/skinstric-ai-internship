@@ -52,7 +52,6 @@ export default function Questions() {
 
         const data = await response.json();
         setSubmitted(true);
-        console.log(data);
     };
 
     return (

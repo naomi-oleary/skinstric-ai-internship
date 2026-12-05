@@ -13,7 +13,7 @@ export default function AnalysisPage() {
            <h2 className="uppercase">A. I. has estimated the following.</h2>
            <h2 className="uppercase">Fix estimated information if needed.</h2>
            <div className="flex w-screen h-auto items-center justify-center">
-            <Rombuses height={null} className="top-2/3 md:top-1/2 h-[min(600px,60vw)] lg:h-190.5" />
+            <Rombuses height="" className="top-2/3 md:top-1/2 h-[min(600px,60vw)] lg:h-190.5" />
                 <div className="absolute left-1/2 top-2/3 md:top-1/2 -translate-x-1/2 -translate-y-1/2 w-50 sm:w-72 md:w-80 lg:w-100 aspect-square z-10 rotate-45">
                     <div className="grid grid-rows-2 grid-cols-2 w-full h-full font-bold text-center text-sm sm:text-base">
                         <Link 

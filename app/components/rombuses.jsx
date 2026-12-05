@@ -1,4 +1,5 @@
-export default function Rombuses({ height = null, className = "" }) {
+/** @param {{ height?: string, className?: string }} props */
+export default function Rombuses({ height = "", className = "" }) {
     const heightClass = height || className ? "" : "h-[60vh]";
 
     return (

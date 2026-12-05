@@ -15,7 +15,6 @@ export default function AnalysisPage() {
 
     useEffect(() => {
         const storedData = sessionStorage.getItem('demographicsData');
-        console.log('Stored demographics:', storedData);
         if (storedData) {
             setDemographics(JSON.parse(storedData));
         }
